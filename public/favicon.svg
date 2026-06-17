@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4622A"/>
+      <stop offset="50%" stop-color="#E8943A"/>
+      <stop offset="100%" stop-color="#B8862D"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#0A0604"/>
+  <text x="50%" y="55%" text-anchor="middle" dominant-baseline="central" fill="url(#fg)" font-family="system-ui, sans-serif" font-weight="700" font-size="16">MD</text>
+</svg>

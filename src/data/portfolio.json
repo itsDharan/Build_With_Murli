@@ -1,0 +1,118 @@
+{
+  "profile": {
+    "name": "Murli Dharan",
+    "shortName": "Murli",
+    "tagline": "Transforming Ideas into Intelligent Products and Experiences.",
+    "role": "AI/ML Engineer & Full-Stack Developer",
+    "specialization": "Machine Learning · Computer Vision · NLP · Full-Stack",
+    "location": "Sonepur, Bihar, India",
+    "yearsOfExperience": "3+",
+    "bio": "AI/ML Engineer & Full-Stack Developer | NIT Jamshedpur CSE Graduate. Passionate about building intelligent, secure, and scalable end-to-end applications. My experience ranges from training LLMs and computer vision models at Bosch to designing decentralized, multimodal biometric authentication systems utilizing blockchain. I thrive on transforming complex technical challenges into production-ready software",
+    "avatarSvg": "/src/assets/img/avatar.svg",
+    "social": {
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/in/",
+      "instagram": "https://www.instagram.com/murli_dharan_singh?igsh=aTEyc3E0Zm9qNDQ0",
+      "email": "itsdharan07@gmail.com",
+      "phone": "+91 6201668754",
+      "website": ""
+    }
+  },
+  "skills": {
+    "categories": [
+      {
+        "name": "Languages",
+        "items": ["Python", "JavaScript", "C++", "Java", "SQL", "C"]
+      },
+      {
+        "name": "ML / AI",
+        "items": ["PyTorch", "TensorFlow", "Scikit-Learn", "NLP", "Computer Vision", "LLMs", "LangChain", "Deep Learning", "Model Deployment"]
+      },
+      {
+        "name": "Data & Analytics",
+        "items": ["Pandas", "NumPy", "Matplotlib", "MySQL", "MongoDB", "EDA", "Feature Engineering"]
+      },
+      {
+        "name": "Web Development",
+        "items": ["React.js", "Node.js", "Express.js", "Flask", "Streamlit", "RESTful APIs"]
+      },
+      {
+        "name": "Tools & Infra",
+        "items": ["Git", "Docker", "Jupyter", "Blockchain (Ethereum)", "IPFS", "Cryptography (AES, RSA, ECC)"]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Bosch Global Software Technologies",
+      "role": "Data Science & AI Intern",
+      "period": "May 2025 — Aug 2025",
+      "location": "Bangalore, India",
+      "summary": "Built two flagship AI systems — an intelligent NLP-powered documentation assistant and a YOLO-based computer vision pipeline for automotive quality inspection.",
+      "highlights": [
+        "Architected Sovel, Bosch's AI copilot, using Sentence-BERT and FLAN-T5 over 10,000+ technical documents — reducing documentation lookup time by 60% for engineering teams.",
+        "Developed a YOLO-based CV system in PyTorch for automotive damage detection with 92%+ accuracy, real-time heatmap visualization, and automated defect identification.",
+        "Built vector search infrastructure enabling sub-second semantic retrieval across large-scale engineering knowledge bases."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "biocrypt",
+      "title": "BioCrypt",
+      "subtitle": "Multimodal biometric authentication with blockchain-backed storage",
+      "description": "A secure authentication system combining FaceNet, CNN, and a hybrid cryptographic pipeline (Fuzzy Vault + AES + ECC/RSA). Integrated Ethereum blockchain and IPFS for decentralized, tamper-proof biometric data management.",
+      "stack": ["Python", "CNN", "FaceNet", "Blockchain", "Fuzzy Vault", "AES", "ECC", "IPFS"],
+      "role": "Solo Developer",
+      "year": "2026",
+      "link": "",
+      "image": "/assets/img/biocrypt.jpg",
+      "highlight": true
+    },
+    {
+      "id": "thekua-ba",
+      "title": "Thekua Ba",
+      "subtitle": "Full-stack e-commerce platform for authentic Bihar traditional snacks",
+      "description": "A complete e-commerce web application for selling traditional Bihar snacks like Thekua, Khaja, and Gajja. Features product catalog with category filtering, user authentication, shopping cart, checkout with COD/online payment, admin portal for product & order management, Cloudinary-powered image uploads, and order tracking with an AI chat assistant.",
+      "stack": ["Node.js", "Express.js", "MongoDB", "Cloudinary", "HTML/CSS", "JavaScript", "Render", "REST API"],
+      "role": "Co-Founder & Quality Manager",
+      "year": "2025",
+      "link": "https://thekua-ba.onrender.com",
+      "image": "/assets/img/thekua-ba.jpg",
+      "highlight": true
+    },
+    {
+      "id": "postly",
+      "title": "Postly",
+      "subtitle": "Agentic AI LinkedIn post generator with OAuth publishing",
+      "description": "Full-stack LLM-powered content generation app using LangChain, Groq (LLaMA 3.2), and LinkedIn OAuth. Generated 1,000+ posts with 90%+ contextual relevance, reducing content creation time by 70%.",
+      "stack": ["Streamlit", "LangChain", "Groq", "Flask", "MongoDB", "LinkedIn OAuth"],
+      "role": "Solo Developer",
+      "year": "2025",
+      "link": "",
+      "image": "/assets/img/postly.jpg",
+      "highlight": false
+    },
+    {
+      "id": "safetysnap",
+      "title": "SafetySnap",
+      "subtitle": "IoT emergency alert system — built with Jharkhand Police",
+      "description": "Arduino-based GPS+GSM emergency alert system achieving <5 sec alert latency and 98% location accuracy. Research published at the 5th International Conference on Machine Vision & Augmented Intelligence (MAI 2025).",
+      "stack": ["Arduino Uno", "GPS Neo-6M", "GSM 900A", "TinyGPS++", "C++"],
+      "role": "Lead Developer & Researcher",
+      "year": "2024",
+      "link": "",
+      "image": "/assets/img/safetysnap.jpg",
+      "highlight": false
+    }
+  ],
+  "education": [
+    {
+      "institution": "National Institute of Technology, Jamshedpur",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "period": "Nov 2022 — Jun 2026",
+      "highlights": ["Data Structures & Algorithms", "Machine Learning", "DBMS", "Operating Systems", "Computer Networks"]
+    }
+  ],
+  "testimonials": []
+}
