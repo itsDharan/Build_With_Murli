@@ -10,18 +10,21 @@ export default function ExperienceSection() {
       {/* Ambient glow */}
       <div className="absolute top-1/4 left-[-5%] w-[500px] h-[500px] rounded-full bg-accent-indigo/[0.025] blur-[120px] pointer-events-none" />
 
-      <div className="relative max-w-5xl mx-auto">
+      <div className="relative max-w-6xl mx-auto">
         {/* Section label */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-4"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6"
         >
-          <span className="text-xs font-mono tracking-[0.3em] text-accent-cyan uppercase">
-            03 — Experience
+          <span className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono tracking-tight">
+            <span className="text-accent-indigo/60">03</span>
+            <span className="text-text-muted/50 mx-2">/</span>
+            <span className="accent-gradient-text text-lg sm:text-xl lg:text-2xl tracking-[0.15em] uppercase">Experience</span>
           </span>
+          <div className="mt-2 h-px w-16 accent-gradient rounded-full" />
         </motion.div>
 
         {/* Headline */}

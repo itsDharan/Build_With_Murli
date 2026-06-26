@@ -89,9 +89,9 @@
       "stack": ["Streamlit", "LangChain", "Groq", "Flask", "MongoDB", "LinkedIn OAuth"],
       "role": "Solo Developer",
       "year": "2025",
-      "link": "",
+      "link": "https://postly-duo3.onrender.com/",
       "image": "/assets/img/postly.jpg",
-      "highlight": false
+      "highlight": true
     },
     {
       "id": "safetysnap",

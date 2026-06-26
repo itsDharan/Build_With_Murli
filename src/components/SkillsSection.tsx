@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion';
+import { motion, useMotionValue, animate } from 'framer-motion';
 import { usePortfolio } from '../hooks/usePortfolio';
 import {
   Code2,
@@ -109,8 +109,8 @@ function HUDBrackets({ color }: { color: string }) {
         style={{
           borderTop: `1.5px solid ${borderColor}`,
           borderLeft: `1.5px solid ${borderColor}`,
-          borderTopLeftRadius: '4px',
-          opacity: 0.6,
+          borderTopLeftRadius: '1px',
+          opacity: 0.4,
         }}
       />
       {/* top-right */}
@@ -119,8 +119,8 @@ function HUDBrackets({ color }: { color: string }) {
         style={{
           borderTop: `1.5px solid ${borderColor}`,
           borderRight: `1.5px solid ${borderColor}`,
-          borderTopRightRadius: '4px',
-          opacity: 0.6,
+          borderTopRightRadius: '1px',
+          opacity: 0.4,
         }}
       />
       {/* bottom-left */}
@@ -129,8 +129,8 @@ function HUDBrackets({ color }: { color: string }) {
         style={{
           borderBottom: `1.5px solid ${borderColor}`,
           borderLeft: `1.5px solid ${borderColor}`,
-          borderBottomLeftRadius: '4px',
-          opacity: 0.6,
+          borderBottomLeftRadius: '1px',
+          opacity: 0.4,
         }}
       />
       {/* bottom-right */}
@@ -139,7 +139,7 @@ function HUDBrackets({ color }: { color: string }) {
         style={{
           borderBottom: `1.5px solid ${borderColor}`,
           borderRight: `1.5px solid ${borderColor}`,
-          borderBottomRightRadius: '4px',
+          borderBottomRightRadius: '1px',
           opacity: 0.6,
         }}
       />
@@ -200,7 +200,8 @@ function ScanLine({ color, active }: { color: string; active: boolean }) {
 /* ── skill count indicator (animated counter) ─────────── */
 function SkillCount({ count, color }: { count: number; color: string }) {
   const mv = useMotionValue(0);
-  const display = useTransform(mv, (v) => Math.round(v));
+
+
   const [val, setVal] = useState(0);
   const ref = useRef(false);
 
@@ -229,17 +230,9 @@ function SkillCount({ count, color }: { count: number; color: string }) {
 }
 
 /* ── mesh / grid pattern ──────────────────────────────── */
-function MeshPattern({ color }: { color: string }) {
+function MeshPattern({ color: _color }: { color: string }) {
   return (
     <div
-      className="absolute inset-0 rounded-2xl pointer-events-none opacity-[0.03]"
-      style={{
-        backgroundImage: `
-          linear-gradient(${color} 1px, transparent 1px),
-          linear-gradient(90deg, ${color} 1px, transparent 1px)
-        `,
-        backgroundSize: '24px 24px',
-      }}
     />
   );
 }
@@ -252,33 +245,34 @@ export default function SkillsSection() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   return (
-    <section id="skills" className="relative pt-6 pb-28 lg:pt-8 lg:pb-36 px-6 overflow-hidden">
+    <section id="skills" className="relative pt-6 pb-28 lg:pt-8 lg:pb-36 px-6 overflow-x-hidden">
       {/* ── ambient background glows ── */}
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-accent-indigo/[0.04] blur-[160px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-accent-teal/[0.03] blur-[120px] pointer-events-none" />
       <div className="absolute top-40 left-0 w-[300px] h-[300px] rounded-full bg-accent-cyan/[0.03] blur-[100px] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto">
-        {/* ── section label ── */}
+        {/* Section label */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-4 flex items-center gap-3"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6"
         >
-          <div className="h-px w-10 bg-gradient-to-r from-accent-indigo to-transparent" />
-          <span className="text-sm font-mono tracking-[0.3em] text-accent-cyan uppercase">
-            02 — Skills
+          <span className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono tracking-tight">
+            <span className="text-accent-indigo/60">02</span>
+            <span className="text-text-muted/50 mx-2">/</span>
+            <span className="accent-gradient-text text-lg sm:text-xl lg:text-2xl tracking-[0.15em] uppercase">Skills</span>
           </span>
-          <div className="h-px flex-1 bg-gradient-to-r from-accent-indigo/20 to-transparent" />
+          <div className="mt-2 h-px w-16 accent-gradient rounded-full" />
         </motion.div>
 
         {/* ── headline ── */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-4xl sm:text-5xl lg:text-6xl font-bold chrome-gradient leading-tight mb-4"
         >
@@ -288,11 +282,11 @@ export default function SkillsSection() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-text-secondary text-lg max-w-2xl mb-16"
         >
-          The technologies, frameworks, and tools I wield across the full ML &amp; development lifecycle — always evolving, always shipping.
+          Defining the stack: Tools, languages, and frameworks in my repertoire.
         </motion.p>
 
         {/* ── skills grid ── */}
@@ -300,12 +294,12 @@ export default function SkillsSection() {
           variants={stagger}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          viewport={{ once: true, margin: '-50px' }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {skills.categories.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.name] || Code2;
-            const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length];
+            const accent = CARD_ACCENTS[idx % CARD_ACCENTS.length]
             const isHovered = hoveredIdx === idx;
 
             return (
@@ -434,18 +428,6 @@ export default function SkillsSection() {
             );
           })}
         </motion.div>
-
-        {/* ── bottom decorative line ── */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16 h-px origin-left"
-          style={{
-            background: 'linear-gradient(90deg, transparent 0%, #D4622A30 30%, #E8943A30 70%, transparent 100%)',
-          }}
-        />
       </div>
     </section>
   );

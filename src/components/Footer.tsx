@@ -439,7 +439,7 @@ export default function Footer() {
               Navigate
             </h4>
             <ul className="space-y-2.5">
-              {NAV_LINKS.map((link, i) => (
+              {NAV_LINKS.map((link, _i) => (
                 <li key={link.href}>
                   <motion.a
                     href={link.href}

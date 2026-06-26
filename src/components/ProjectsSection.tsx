@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ExternalLink, Code2, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Code2 } from 'lucide-react';
 import { usePortfolio } from '../hooks/usePortfolio';
 import type { Project } from '../types/portfolio';
 
@@ -55,9 +55,9 @@ function StackingCard({
     offset: ['start end', 'start start'],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 1], [0, 1, 1]);
-  const imgY = useTransform(scrollYProgress, [0, 1], ['10%', '0%']);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.4, 1], [0, 1, 1]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '0%']);
 
   const handleCardClick = () => {
     if (hasLink) {
@@ -68,7 +68,7 @@ function StackingCard({
   return (
     <div
       ref={cardRef}
-      className="h-full sm:h-full"
+      className="h-[80vh] sm:h-[70vh]"
       style={{
         /* Each card is sticky; top increases per card so edges peek out */
         position: 'sticky',
@@ -80,34 +80,34 @@ function StackingCard({
       <motion.div
         style={{ scale, opacity }}
         onClick={handleCardClick}
-        className={`stack-card group relative overflow-hidden rounded-3xl border border-white/[0.06] ${
+        className={`stack-card group relative overflow-hidden rounded-3xl border border-white/[8] ${
           hasLink ? 'cursor-pointer' : 'cursor-default'
         }`}
       >
         {/* ── Background image with parallax ── */}
-        <div className="relative h-[70vh] sm:h-[65vh] overflow-hidden">
+        <div className="relative h-[80vh] sm:h-[70vh] overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">
             {video ? (
               <motion.video
                 src={video}
                 aria-hidden="true"
-                className="w-full h-full object-cover stack-card-img"
+                className="w-full h-full object-fill stack-card-img"
                 style={{ y: imgY }}
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="auto"
-                draggable={false}
+                draggable={true}
               />
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-[#151010] to-[#0D0806]">
                 <div
-                  className="absolute inset-0 opacity-[0.03]"
+                  className="absolute inset-0 opacity-[10]"
                   style={{
                     backgroundImage: `linear-gradient(rgba(212,98,42,0.3) 1px, transparent 1px),
                                       linear-gradient(90deg, rgba(212,98,42,0.3) 1px, transparent 1px)`,
-                    backgroundSize: '50px 50px',
+                    backgroundSize: '0px 0px',
                   }}
                 />
               </div>
@@ -115,28 +115,18 @@ function StackingCard({
           </div>
 
           {/* ── Gradient overlays ── */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0604] via-[#0A0604]/70 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0604]/40 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0604] via-[#0A0604]/90 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0604]/60 via-transparent to-transparent" />
           {/* Bottom extra darkening for text readability */}
-          <div className="absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-[#0A0604] via-[#0A0604]/90 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-[#0A0604] via-[#0A0604]/1 to-transparent" />
 
           {/* ── Animated holographic border ── */}
           <div
-            className="absolute inset-0 rounded-3xl pointer-events-none holo-border"
+            className="absolute inset-0 rounded-3xl pointer-events-none"
             style={{
-              opacity: 0.6,
+              opacity: 50,
             }}
           />
-
-          {/* ── Scan line ── */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-            <div
-              className="absolute left-0 right-0 h-px stack-scan-line"
-              style={{
-                background: `linear-gradient(90deg, transparent, ${accent.from}, transparent)`,
-              }}
-            />
-          </div>
 
           {/* ── HUD Corner Accents ── */}
           <div className="absolute top-0 left-0 w-12 h-12 pointer-events-none">
@@ -183,10 +173,10 @@ function StackingCard({
           {/* ── Watermark project number ── */}
           <div className="absolute top-6 right-6 sm:top-8 sm:right-10 pointer-events-none select-none watermark-num">
             <span
-              className="text-[50px] sm:text-[80px] lg:text-[160px] font-bold font-mono leading-none text-transparent"
+              className="text-[30px] sm:text-[50px] lg:text-[100px] font-bold font-mono leading-none text-transparent"
               style={{
-                WebkitTextStroke: `1px ${accent.from}`,
-                opacity: 0.90,
+                WebkitTextStroke: `1px white`,
+                opacity: 0.70,
               }}
             >
               {String(index + 1).padStart(2, '0')}
@@ -243,12 +233,12 @@ function StackingCard({
 
               {/* Action button */}
               {hasLink ? (
-                <span className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold text-white accent-gradient opacity-80 group-hover:opacity-100 group-hover:shadow-lg group-hover:shadow-accent-indigo/25 transition-all duration-300 flex-shrink-0">
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white accent-gradient opacity-80 group-hover:opacity-100 group-hover:shadow-lg group-hover:shadow-accent-indigo/25 transition-all duration-300 flex-shrink-0">
                   Live Project
                   <ExternalLink size={13} />
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-mono text-text-muted border border-white/[0.06] flex-shrink-0">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-mono text-text-muted border border-white/[10] flex-shrink-10">
                   <Code2 size={12} />
                   Private
                 </span>
@@ -266,7 +256,7 @@ function StackingCard({
         <div
           className="absolute inset-0 rounded-3xl pointer-events-none"
           style={{
-            boxShadow: `0 20px 60px ${accent.glow}, 0 0 120px ${accent.glow}`,
+            boxShadow: `0 10px 40px ${accent.glow}, 0 0 120px ${accent.glow}`,
           }}
         />
       </motion.div>
@@ -346,20 +336,20 @@ function ProgressDot({
   segStart: number;
   segEnd: number;
 }) {
-  const isActive = useTransform(scrollYProgress, (v) =>
+  const isActive = useTransform(scrollYProgress, (v: number) =>
     v >= segStart && v < segEnd ? 1 : 0
-  );
+  ) as unknown as ReturnType<typeof useScroll>['scrollYProgress'];
   const dotScale = useTransform(isActive, [0, 1], [1, 1.5]);
   const dotOpacity = useTransform(isActive, [0, 1], [0.3, 1]);
 
   return (
     <motion.div
-      style={{ scale: dotScale, opacity: dotOpacity }}
+      style={{ scale: dotScale as unknown as number, opacity: dotOpacity as unknown as number }}
       className="relative flex items-center gap-2"
     >
       <div className="w-2 h-2 rounded-full accent-gradient" />
       <motion.span
-        style={{ opacity: dotOpacity }}
+        style={{ opacity: dotOpacity as unknown as number }}
         className="text-[10px] font-mono text-accent-cyan/70"
       >
         {String(index + 1).padStart(2, '0')}
@@ -384,24 +374,28 @@ export default function ProjectsSection() {
 
       <div className="relative max-w-6xl mx-auto">
         {/* Section header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 lg:mb-20">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-4 lg:mb-10">
           <div>
+            {/* Section label */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.5 }}
-              className="mb-4"
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-6"
             >
-              <span className="text-xs font-mono tracking-[0.3em] text-accent-cyan uppercase">
-                04 — Projects
+              <span className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono tracking-tight">
+                <span className="text-accent-indigo/60">04</span>
+                <span className="text-text-muted/50 mx-2">/</span>
+                <span className="accent-gradient-text text-lg sm:text-xl lg:text-2xl tracking-[0.15em] uppercase">Projects</span>
               </span>
+              <div className="mt-2 h-px w-16 accent-gradient rounded-full" />
             </motion.div>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
+              viewport={{ once: true, margin: '-90px' }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold chrome-gradient leading-tight"
             >
@@ -412,19 +406,10 @@ export default function ProjectsSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: '-90px' }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="mt-4 lg:mt-0 lg:text-right flex flex-col items-start lg:items-end gap-2"
           >
-            <p className="text-text-secondary text-base max-w-md">
-              Scroll down — each project stacks over the previous one.
-            </p>
-            <div className="flex items-center gap-1.5 text-accent-cyan/50">
-              <ArrowUpRight size={14} className="rotate-180" />
-              <span className="text-[11px] font-mono tracking-wider uppercase">
-                Scroll to explore
-              </span>
-            </div>
           </motion.div>
         </div>
 

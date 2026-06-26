@@ -1,6 +1,6 @@
-import { useRef, useState, useCallback, useMemo } from 'react';
+import { useRef, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown, Mail, Phone, GraduationCap, FileText } from 'lucide-react';
+import { Mail, Phone, GraduationCap, FileText } from 'lucide-react';
 import { usePortfolio } from '../hooks/usePortfolio';
 import avatarImg from '../assets/img/avatar.png';
 import resumePreviewImg from '../assets/img/resume-preview.png';
@@ -377,25 +377,6 @@ export default function HeroSection() {
           </a>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex flex-col items-center gap-2"
-        >
-          <span className="text-[10px] font-mono tracking-[0.3em] text-text-muted uppercase">
-            Scroll
-          </span>
-          <ChevronDown size={16} className="text-text-muted" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

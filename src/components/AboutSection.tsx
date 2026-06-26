@@ -37,7 +37,7 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative min-h-[80vh] lg:min-h-[90vh] overflow-hidden scroll-mt-40"
+      className="relative min-h-[80vh] lg:min-h-[90vh] overflow-x-hidden scroll-mt-40"
     >
       {/* ── Background image — covers right half on desktop, full on mobile ── */}
       <div className="absolute inset-0">
@@ -76,16 +76,18 @@ export default function AboutSection() {
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 pt-6 pb-28 lg:pt-8 lg:pb-36 flex flex-col justify-center min-h-[80vh] lg:min-h-[90vh]">
         {/* Section label */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={fadeUp}
-          custom={0}
-          className="mb-4"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-6"
         >
-          <span className="text-xs font-mono tracking-[0.3em] text-accent-cyan uppercase">
-            01 — About
+          <span className="text-3xl sm:text-4xl lg:text-5xl font-bold font-mono tracking-tight">
+            <span className="text-accent-indigo/60">01</span>
+            <span className="text-text-muted/50 mx-2">/</span>
+            <span className="accent-gradient-text text-lg sm:text-xl lg:text-2xl tracking-[0.15em] uppercase">About</span>
           </span>
+          <div className="mt-2 h-px w-16 accent-gradient rounded-full" />
         </motion.div>
 
         {/* Headline */}
