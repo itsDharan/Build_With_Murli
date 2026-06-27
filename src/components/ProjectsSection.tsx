@@ -294,7 +294,7 @@ function ProgressRail({
 
   return (
     <div
-      className="hidden lg:flex fixed left-6 xl:left-10 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-0 transition-opacity duration-500"
+      className="hidden xl:flex fixed left-6 2xl:left-8 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-0 transition-opacity duration-500"
       style={{ opacity: isVisible ? 1 : 0, pointerEvents: isVisible ? 'auto' : 'none' }}
     >
       {/* Rail track */}
