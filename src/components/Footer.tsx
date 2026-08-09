@@ -55,12 +55,14 @@ function SparklesIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 /* ─── Animation variants ─── */
+const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay, ease },
   }),
 };
 
@@ -69,7 +71,7 @@ const scaleIn = {
   visible: (delay: number) => ({
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, delay, ease },
   }),
 };
 
@@ -85,7 +87,7 @@ const staggerItem = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease },
   },
 };
 
@@ -140,7 +142,7 @@ export default function Footer() {
       href: profile.social.website,
       icon: <Globe size={20} />,
     },
-  ].filter(Boolean) as { label: string; href: string; icon: JSX.Element }[];
+  ].filter(Boolean) as { label: string; href: string; icon: React.JSX.Element }[];
 
   return (
     <footer id="contact" ref={sectionRef} className="ft-root">
