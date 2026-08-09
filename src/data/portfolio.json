@@ -104,6 +104,18 @@
       "link": "",
       "image": "/assets/img/safetysnap.jpg",
       "highlight": false
+    },
+    {
+      "id": "abhas_ai",
+      "title": "Abhas_Ai",
+      "subtitle": "AI-powered study assistant for exam preparation",
+      "description": "A modern Next.js web app that helps users upload study materials, extract text from PDFs, and explore content through AI-assisted search and document workflows.",
+      "stack": ["Ollama(Qwen 2.5)", "Next.js", "React.js", "LangChain", "FAISS", "RAG", "Framer Motion"],
+      "role": "Solo Developer",
+      "year": "2026",
+      "link": "https://github.com/itsDharan/Abhyas-AI",
+      "image": "/assets/img/Abhas_Ai.mp4",
+      "highlight": true
     }
   ],
   "education": [

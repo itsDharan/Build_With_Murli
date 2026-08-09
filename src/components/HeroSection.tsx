@@ -192,7 +192,7 @@ export default function HeroSection() {
         {/* Resume link with futuristic hover preview card */}
         <div className="relative group/resume">
           <a
-            href="https://drive.google.com/file/d/1UEsCdJVGlS6nvTsqZJ-2kBamoOItdM7e/view?usp=drivesdk"
+            href="https://drive.google.com/file/d/1Gkj833W6WiZIDunvs4-QJYEu-2LPjduV/view?usp=drivesdk"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-text-muted hover:text-accent-cyan transition-colors duration-200"
@@ -208,7 +208,7 @@ export default function HeroSection() {
           {/* Hover preview card */}
           <div className="absolute bottom-full left-0 mb-3 w-52 opacity-0 scale-90 translate-y-2 group-hover/resume:opacity-100 group-hover/resume:scale-100 group-hover/resume:translate-y-0 transition-all duration-300 ease-out pointer-events-none group-hover/resume:pointer-events-auto z-50">
             <a
-              href="https://drive.google.com/file/d/1UEsCdJVGlS6nvTsqZJ-2kBamoOItdM7e/view?usp=drivesdk"
+              href="https://drive.google.com/file/d/1Gkj833W6WiZIDunvs4-QJYEu-2LPjduV/view?usp=drivesdk"
               target="_blank"
               rel="noopener noreferrer"
               className="block relative rounded-xl overflow-hidden border border-accent-indigo/30 bg-bg-card/90 backdrop-blur-xl shadow-2xl shadow-accent-indigo/20 hover:border-accent-cyan/50 transition-colors duration-300"

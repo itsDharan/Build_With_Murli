@@ -30,7 +30,7 @@ export default function AboutSection() {
     { icon: Award, label: '@ Bosch Industry Experience', href: 'https://drive.google.com/file/d/1bJyRdcx0gU-AW2ZF5VveDehnXb5Segw2/view?usp=drivesdk', external: true },
     { icon: BookOpen, label: 'Research Publication', href: 'https://drive.google.com/file/d/18PIWVwRz_X31xCx2tisC7TxBn_ayghbi/view?pli=1', external: true },
     { icon: MapPin, label: 'Sonepur, Bihar, India', href: 'https://en.wikipedia.org/wiki/Sonpur,_Bihar', external: true },
-    { icon: FileText, label: 'Resume', href: 'https://drive.google.com/file/d/1UEsCdJVGlS6nvTsqZJ-2kBamoOItdM7e/view?usp=drivesdk', external: true },
+    { icon: FileText, label: 'Resume', href: 'https://drive.google.com/file/d/1Gkj833W6WiZIDunvs4-QJYEu-2LPjduV/view?usp=drivesdk', external: true },
   ];
 
   return (

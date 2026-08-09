@@ -9,12 +9,14 @@ import biocryptVid from '../assets/img/biocrypt.mp4';
 import thekuaBaVid from '../assets/img/thekua-ba.mp4';
 import postlyVid from '../assets/img/Postly.mp4';
 import safetySnapVid from '../assets/img/SafetySnap.mp4';
+import examCopilotVid from '../assets/img/Abhas_Ai.mp4';
 
 const projectVideos: Record<string, string> = {
   biocrypt: biocryptVid,
   'thekua-ba': thekuaBaVid,
   postly: postlyVid,
   safetysnap: safetySnapVid,
+  abhas_ai: examCopilotVid,
 };
 
 function getProjectVideo(project: Project): string | undefined {
@@ -27,6 +29,7 @@ const cardAccents = [
   { from: 'rgba(232, 148, 58, 0.5)', to: 'rgba(184, 134, 45, 0.3)', glow: 'rgba(232, 148, 58, 0.12)' },
   { from: 'rgba(184, 134, 45, 0.5)', to: 'rgba(212, 98, 42, 0.3)', glow: 'rgba(184, 134, 45, 0.12)' },
   { from: 'rgba(212, 98, 42, 0.5)', to: 'rgba(184, 134, 45, 0.3)', glow: 'rgba(212, 98, 42, 0.12)' },
+  { from: 'rgba(232, 148, 58, 0.5)', to: 'rgba(212, 98, 42, 0.3)', glow: 'rgba(232, 148, 58, 0.12)' },
 ];
 
 // ── Card top offset step (in px) — creates the "peek" effect ─
